@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="description" content="EduPlatform — платформа для управления домашними заданиями" />
+  <title>EduPlatform</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout" id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Основная навигация">
+      <div class="sidebar__header">
+        <a href="#" class="logo" data-page="dashboard" aria-label="EduPlatform — главная">
+          <svg class="logo__icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="6" fill="#2563EB"/>
+            <path d="M7 10h14M7 14h10M7 18h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="logo__text">EduPlatform</span>
+        </a>
+      </div>
+
+      <nav class="sidebar__nav">
+        <ul class="nav__list" role="list">
+          <li class="nav__item">
+            <a href="#" class="nav__link" data-page="dashboard">
+              <svg class="nav__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 11l8-9 8 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9v8a1 1 0 001 1h4v-4h2v4h4a1 1 0 001-1V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Дашборд
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link nav__link--active" data-page="assignments">
+              <svg class="nav__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 7h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Задания
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link" data-page="review">
+              <svg class="nav__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2z" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              На проверку
+              <span class="nav__badge">12</span>
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link" data-page="archive">
+              <svg class="nav__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M4 8v8a1 1 0 001 1h10a1 1 0 001-1V8" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Архив
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link" data-page="messages">
+              <svg class="nav__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H6l-3 3V5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              Сообщения
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link" data-page="students">
+              <svg class="nav__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Студенты
+            </a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link" data-page="settings">
+              <svg class="nav__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.5 2.5A1.5 1.5 0 0110 1h0a1.5 1.5 0 011.5 1.5v.5a6.5 6.5 0 012.121 1.225l.433-.25a1.5 1.5 0 012.05.55l0 0a1.5 1.5 0 01-.55 2.05l-.433.25A6.5 6.5 0 0115.5 10h.5a1.5 1.5 0 011.5 1.5v0a1.5 1.5 0 01-1.5 1.5h-.5a6.5 6.5 0 01-1.225 2.121l.25.433a1.5 1.5 0 01-.55 2.05l0 0a1.5 1.5 0 01-2.05-.55l-.25-.433A6.5 6.5 0 0110 17.5v.5a1.5 1.5 0 01-1.5 1.5h0A1.5 1.5 0 017 18v-.5a6.5 6.5 0 01-2.121-1.225l-.433.25a1.5 1.5 0 01-2.05-.55l0 0a1.5 1.5 0 01.55-2.05l.433-.25A6.5 6.5 0 013 10H2.5A1.5 1.5 0 011 8.5v0A1.5 1.5 0 012.5 7H3a6.5 6.5 0 011.225-2.121l-.25-.433a1.5 1.5 0 01.55-2.05l0 0a1.5 1.5 0 012.05.55l.25.433A6.5 6.5 0 018.5 3V2.5z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+              Настройки
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__user">
+        <div class="user-avatar" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Фамилия И. О.</span>
+          <span class="user-role">Преподаватель</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE HEADER -->
+    <header class="mobile-header" role="banner">
+      <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
+      <a href="#" class="logo" data-page="dashboard">
+        <svg class="logo__icon" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#2563EB"/>
+          <path d="M7 10h14M7 14h10M7 18h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo__text">EduPlatform</span>
+      </a>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent" role="main">
+
+      <!-- PAGE: DASHBOARD -->
+      <section class="page" id="page-dashboard" aria-labelledby="dashboard-title">
+        <div class="page-header">
+          <h1 class="page-title" id="dashboard-title">Дашборд</h1>
+        </div>
+        <div class="dashboard-stats">
+          <article class="stat-card">
+            <span class="stat-card__label">Активных заданий</span>
+            <span class="stat-card__value">8</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">На проверку</span>
+            <span class="stat-card__value stat-card__value--accent">12</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Студентов</span>
+            <span class="stat-card__value">47</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Архив работ</span>
+            <span class="stat-card__value">156</span>
+          </article>
+        </div>
+        <div class="dashboard-recent">
+          <h2 class="section-title">Последние сдачи</h2>
+          <p class="text-muted">Перейдите в раздел «На проверку» для просмотра всех работ.</p>
+          <button class="btn btn--primary" data-page="review">Перейти к проверке</button>
+        </div>
+      </section>
+
+      <!-- PAGE: ASSIGNMENTS -->
+      <section class="page page--hidden" id="page-assignments" aria-labelledby="assignments-title">
+        <div class="page-header">
+          <h1 class="page-title" id="assignments-title">Задания</h1>
+          <button class="btn btn--primary" id="createAssignmentBtn">+ Создать задание</button>
+        </div>
+        <div class="assignments-list" id="assignmentsList">
+          <article class="assignment-card">
+            <div class="assignment-card__info">
+              <h3 class="assignment-card__title">Домашнее задание №1</h3>
+              <span class="badge badge--blue">Тест</span>
+            </div>
+            <div class="assignment-card__meta">
+              <span class="text-muted">Дедлайн: 01.06.2026</span>
+              <span class="text-muted">10 вопросов</span>
+            </div>
+            <div class="assignment-card__actions">
+              <button class="btn btn--outline btn--sm">Редактировать</button>
+              <button class="btn btn--outline btn--sm btn--danger">Удалить</button>
+            </div>
+          </article>
+          <article class="assignment-card">
+            <div class="assignment-card__info">
+              <h3 class="assignment-card__title">Лабораторная работа №2</h3>
+              <span class="badge badge--gray">Файл</span>
+            </div>
+            <div class="assignment-card__meta">
+              <span class="text-muted">Дедлайн: 15.06.2026</span>
+              <span class="text-muted">Загрузка файла</span>
+            </div>
+            <div class="assignment-card__actions">
+              <button class="btn btn--outline btn--sm">Редактировать</button>
+              <button class="btn btn--outline btn--sm btn--danger">Удалить</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PAGE: CREATE ASSIGNMENT -->
+      <section class="page page--hidden" id="page-create-assignment" aria-labelledby="create-title">
+        <div class="page-header page-header--back">
+          <button class="back-btn" id="backFromCreate" aria-label="Назад">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 15l-5-5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <h1 class="page-title" id="create-title">Создание задания</h1>
+        </div>
+
+        <div class="create-layout">
+          <div class="create-layout__main">
+            <div class="form-group">
+              <label class="form-label" for="taskTitle">Название задания</label>
+              <input type="text" id="taskTitle" class="form-input" placeholder="Введите название" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="taskDesc">Описание</label>
+              <textarea id="taskDesc" class="form-textarea" placeholder="Введите описание" rows="5"></textarea>
+            </div>
+            <div class="form-group">
+              <button class="btn-attach" type="button">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M15.5 8.5l-7.5 7.5a5 5 0 01-7-7l8-8a3 3 0 014 4l-8 8a1 1 0 01-1.5-1.5L11 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Прикрепить файл
+              </button>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Тип задания</label>
+              <div class="type-toggle" role="group" aria-label="Тип задания">
+                <button class="type-toggle__btn" id="typeFile" aria-pressed="false">Файл</button>
+                <button class="type-toggle__btn type-toggle__btn--active" id="typeTest" aria-pressed="true">Тест</button>
+              </div>
+            </div>
+
+            <div class="test-settings" id="testSettingsBlock">
+              <h2 class="section-title">Настройки теста</h2>
+              <p class="text-muted">Количество вопросов: <strong id="questionCount">10</strong></p>
+              <button class="btn btn--outline" id="openConstructorBtn">Открыть конструктор</button>
+            </div>
+          </div>
+
+          <aside class="create-layout__aside" aria-label="Настройки задания">
+            <h2 class="section-title">Настройки</h2>
+
+            <div class="form-group">
+              <label class="form-label">Дедлайн</label>
+              <div class="deadline-row">
+                <div class="input-icon-wrap">
+                  <input type="date" class="form-input" id="deadlineDate" value="2026-01-01" />
+                  <svg class="input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1" y="2" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M5 1v2M11 1v2M1 6h14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </div>
+                <input type="time" class="form-input form-input--time" id="deadlineTime" value="12:00" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="toggle-row">
+                <label class="form-label" for="timeLimitToggle">Ограничение по времени</label>
+                <label class="toggle" aria-label="Ограничение по времени">
+                  <input type="checkbox" id="timeLimitToggle" class="toggle__input" checked />
+                  <span class="toggle__slider"></span>
+                </label>
+              </div>
+              <div class="time-limit-row" id="timeLimitRow">
+                <input type="number" class="form-input" id="timeLimitValue" value="30" min="1" />
+                <select class="form-select" id="timeLimitUnit">
+                  <option value="min">минут</option>
+                  <option value="hr">часов</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="criteriaInput">Критерии оценки</label>
+              <input type="text" id="criteriaInput" class="form-input" placeholder="Введите название" />
+              <button class="link-btn" type="button" id="addCriteriaBtn">Добавить критерий</button>
+              <ul class="criteria-list" id="criteriaList" aria-live="polite"></ul>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="penaltySelect">Понижающие коэффициенты</label>
+              <select class="form-select" id="penaltySelect">
+                <option value="0">0</option>
+                <option value="0.1">0.1</option>
+                <option value="0.25">0.25</option>
+                <option value="0.5">0.5</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn--ghost" id="cancelCreateBtn">Отмена</button>
+              <button class="btn btn--primary" id="submitCreateBtn">Создать задание</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PAGE: TEST CONSTRUCTOR -->
+      <section class="page page--hidden" id="page-constructor" aria-labelledby="constructor-title">
+        <div class="page-header page-header--back">
+          <button class="back-btn" id="backFromConstructor" aria-label="Назад">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 15l-5-5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <h1 class="page-title" id="constructor-title">Конструктор теста</h1>
+        </div>
+
+        <div class="create-layout">
+          <div class="create-layout__main">
+            <ul class="questions-list" id="questionsList" aria-label="Список вопросов">
+              <li class="question-item" draggable="true">
+                <span class="question-item__drag" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4h6M5 8h6M5 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <div class="question-item__content">
+                  <span class="question-item__title">1. Вопрос первый</span>
+                  <span class="question-item__type text-muted">Тестовый ответ</span>
+                </div>
+                <div class="question-item__actions">
+                  <button class="icon-btn" aria-label="Редактировать вопрос">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11 2l3 3-9 9H2v-3l9-9z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="icon-btn icon-btn--danger" aria-label="Удалить вопрос">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4h10M6 4V2h4v2M5 4v9h6V4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </li>
+              <li class="question-item" draggable="true">
+                <span class="question-item__drag" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4h6M5 8h6M5 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <div class="question-item__content">
+                  <span class="question-item__title">2. Вопрос второй</span>
+                  <span class="question-item__type text-muted">Выбор вариантов</span>
+                </div>
+                <div class="question-item__actions">
+                  <button class="icon-btn" aria-label="Редактировать вопрос">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11 2l3 3-9 9H2v-3l9-9z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="icon-btn icon-btn--danger" aria-label="Удалить вопрос">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4h10M6 4V2h4v2M5 4v9h6V4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </li>
+              <li class="question-item" draggable="true">
+                <span class="question-item__drag" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4h6M5 8h6M5 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
+                <div class="question-item__content">
+                  <span class="question-item__title">3. Вопрос третий</span>
+                  <span class="question-item__type text-muted">Тестовый ответ</span>
+                </div>
+                <div class="question-item__actions">
+                  <button class="icon-btn" aria-label="Редактировать вопрос">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11 2l3 3-9 9H2v-3l9-9z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button class="icon-btn icon-btn--danger" aria-label="Удалить вопрос">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4h10M6 4V2h4v2M5 4v9h6V4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </li>
+            </ul>
+
+            <button class="btn-add-question" id="addQuestionBtn">+ Добавить вопрос</button>
+          </div>
+
+          <aside class="create-layout__aside" aria-label="Настройки конструктора">
+            <h2 class="section-title">Настройки</h2>
+
+            <div class="form-group">
+              <div class="toggle-row">
+                <label class="form-label" for="constrTimeLimitToggle">Ограничение по времени</label>
+                <label class="toggle">
+                  <input type="checkbox" id="constrTimeLimitToggle" class="toggle__input" checked />
+                  <span class="toggle__slider"></span>
+                </label>
+              </div>
+              <div class="time-limit-row">
+                <input type="number" class="form-input" value="30" min="1" />
+                <select class="form-select">
+                  <option>минут</option>
+                  <option>часов</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="attemptsSelect">Количество попыток</label>
+              <select class="form-select" id="attemptsSelect">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="unlimited">Без ограничений</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <div class="toggle-row">
+                <label class="form-label" for="showResultsToggle">Показывать результаты<br>сразу после отправки</label>
+                <label class="toggle">
+                  <input type="checkbox" id="showResultsToggle" class="toggle__input" checked />
+                  <span class="toggle__slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="toggle-row">
+                <label class="form-label" for="shuffleToggle">Перемешивать вопросы</label>
+                <label class="toggle">
+                  <input type="checkbox" id="shuffleToggle" class="toggle__input" />
+                  <span class="toggle__slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn--ghost" id="cancelConstructorBtn">Отмена</button>
+              <button class="btn btn--primary" id="saveConstructorBtn">Сохранить</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PAGE: REVIEW -->
+      <section class="page page--hidden" id="page-review" aria-labelledby="review-title">
+        <div class="page-header">
+          <h1 class="page-title" id="review-title">На проверку</h1>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Фильтр работ">
+          <button class="tab tab--active" role="tab" aria-selected="true" id="tab-all" data-tab="all">Все (12)</button>
+          <button class="tab" role="tab" aria-selected="false" id="tab-overdue" data-tab="overdue">Просроченные (2)</button>
+          <button class="filter-btn" aria-label="Фильтр">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 4h14M5 9h8M8 14h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="table-wrapper" role="region" aria-label="Работы на проверку">
+          <table class="data-table" aria-label="Список работ">
+            <thead>
+              <tr>
+                <th scope="col">ФИО</th>
+                <th scope="col">Работа</th>
+                <th scope="col">Дата сдачи</th>
+                <th scope="col">Д/Д</th>
+                <th scope="col">Критерии</th>
+                <th scope="col">Оценка ИИ</th>
+                <th scope="col">Оценка преп.</th>
+                <th scope="col">Действие</th>
+              </tr>
+            </thead>
+            <tbody id="reviewTableBody">
+              <tr>
+                <td data-label="ФИО">Л.И.А</td>
+                <td data-label="Работа">Название</td>
+                <td data-label="Дата сдачи">11.03.2026</td>
+                <td data-label="Д/Д"><span class="text-danger">Опоздание: 2 дня</span></td>
+                <td data-label="Критерии">2/4</td>
+                <td data-label="Оценка ИИ">47.8</td>
+                <td data-label="Оценка преп.">—</td>
+                <td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td>
+              </tr>
+              <tr class="table-row--selected">
+                <td data-label="ФИО">Ю.Т.В.</td>
+                <td data-label="Работа">Название</td>
+                <td data-label="Дата сдачи">08.03.2026</td>
+                <td data-label="Д/Д">—</td>
+                <td data-label="Критерии">4/4</td>
+                <td data-label="Оценка ИИ">100.0</td>
+                <td data-label="Оценка преп.">—</td>
+                <td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td>
+              </tr>
+              <tr>
+                <td data-label="ФИО">А.С.П.</td>
+                <td data-label="Работа">Название</td>
+                <td data-label="Дата сдачи">12.04.2026</td>
+                <td data-label="Д/Д"><span class="text-danger">Опоздание: 1 день</span></td>
+                <td data-label="Критерии">3/4</td>
+                <td data-label="Оценка ИИ">73.8</td>
+                <td data-label="Оценка преп.">—</td>
+                <td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td>
+              </tr>
+              <tr>
+                <td data-label="ФИО">М.Л.А.</td>
+                <td data-label="Работа">Название</td>
+                <td data-label="Дата сдачи">11.03.2026</td>
+                <td data-label="Д/Д">—</td>
+                <td data-label="Критерии">2/4</td>
+                <td data-label="Оценка ИИ">47.8</td>
+                <td data-label="Оценка преп.">—</td>
+                <td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td>
+              </tr>
+              <tr>
+                <td data-label="ФИО">М.Л.А.</td>
+                <td data-label="Работа">Название</td>
+                <td data-label="Дата сдачи">11.03.2026</td>
+                <td data-label="Д/Д">—</td>
+                <td data-label="Критерии">2/4</td>
+                <td data-label="Оценка ИИ">47.8</td>
+                <td data-label="Оценка преп.">50</td>
+                <td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td>
+              </tr>
+              <tr>
+                <td data-label="ФИО">М.Л.А.</td>
+                <td data-label="Работа">Название</td>
+                <td data-label="Дата сдачи">11.03.2026</td>
+                <td data-label="Д/Д">—</td>
+                <td data-label="Критерии">2/4</td>
+                <td data-label="Оценка ИИ">47.8</td>
+                <td data-label="Оценка преп.">—</td>
+                <td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PAGE: ARCHIVE -->
+      <section class="page page--hidden" id="page-archive" aria-labelledby="archive-title">
+        <div class="page-header">
+          <h1 class="page-title" id="archive-title">Архив работ</h1>
+        </div>
+
+        <div class="archive-filters" role="search" aria-label="Фильтры архива">
+          <select class="form-select form-select--filter" aria-label="Фильтр по заданиям">
+            <option>Все задания</option>
+            <option>Задание №1</option>
+            <option>Задание №2</option>
+          </select>
+          <select class="form-select form-select--filter" aria-label="Фильтр по группам">
+            <option>Все группы</option>
+            <option>Группа А</option>
+            <option>Группа Б</option>
+          </select>
+          <button class="form-select form-select--filter date-picker-btn" aria-label="Выбрать период">
+            01.02.2026 — 31.05.2026
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 10.5l3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <input type="search" class="form-input search-input" placeholder="Поиск..." aria-label="Поиск" />
+          </div>
+        </div>
+
+        <div class="table-wrapper" role="region" aria-label="Архив работ">
+          <table class="data-table" aria-label="Архивные работы">
+            <thead>
+              <tr>
+                <th scope="col">ФИО</th>
+                <th scope="col">Работа</th>
+                <th scope="col">Дата сдачи</th>
+                <th scope="col">Оценка ИИ</th>
+                <th scope="col">Оценка преп.</th>
+                <th scope="col">Действие</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="ФИО">Л.И.А</td><td data-label="Работа">Название</td><td data-label="Дата сдачи">11.03.2026</td><td data-label="Оценка ИИ">47.8</td><td data-label="Оценка преп.">50</td><td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td></tr>
+              <tr><td data-label="ФИО">Л.И.А</td><td data-label="Работа">Название</td><td data-label="Дата сдачи">11.03.2026</td><td data-label="Оценка ИИ">47.8</td><td data-label="Оценка преп.">50</td><td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td></tr>
+              <tr class="table-row--selected"><td data-label="ФИО">Л.И.А</td><td data-label="Работа">Название</td><td data-label="Дата сдачи">11.03.2026</td><td data-label="Оценка ИИ">47.8</td><td data-label="Оценка преп.">50</td><td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td></tr>
+              <tr><td data-label="ФИО">Л.И.А</td><td data-label="Работа">Название</td><td data-label="Дата сдачи">11.03.2026</td><td data-label="Оценка ИИ">47.8</td><td data-label="Оценка преп.">50</td><td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td></tr>
+              <tr><td data-label="ФИО">Л.И.А</td><td data-label="Работа">Название</td><td data-label="Дата сдачи">11.03.2026</td><td data-label="Оценка ИИ">47.8</td><td data-label="Оценка преп.">50</td><td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td></tr>
+              <tr><td data-label="ФИО">Л.И.А</td><td data-label="Работа">Название</td><td data-label="Дата сдачи">11.03.2026</td><td data-label="Оценка ИИ">47.8</td><td data-label="Оценка преп.">50</td><td data-label="Действие"><button class="btn btn--outline btn--sm">Открыть</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="pagination" aria-label="Пагинация">
+          <button class="pagination__btn" aria-label="Предыдущая страница">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 12l-4-4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="pagination__btn pagination__btn--active" aria-current="page" aria-label="Страница 1">1</button>
+          <button class="pagination__btn" aria-label="Страница 2">2</button>
+          <button class="pagination__btn" aria-label="Страница 3">3</button>
+          <span class="pagination__dots">…</span>
+          <button class="pagination__btn" aria-label="Страница 8">8</button>
+          <button class="pagination__btn" aria-label="Следующая страница">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </nav>
+      </section>
+
+      <!-- PAGE: MESSAGES -->
+      <section class="page page--hidden" id="page-messages" aria-labelledby="messages-title">
+        <div class="messages-layout">
+          <div class="messages-sidebar">
+            <h1 class="page-title" id="messages-title">Сообщения</h1>
+            <ul class="conversations-list" role="list" aria-label="Список переписок">
+              <li class="conversation conversation--active" tabindex="0" role="button" aria-label="Переписка с Имя Фамилия, активная">
+                <div class="conversation__avatar" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 15c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="conversation__body">
+                  <div class="conversation__header">
+                    <span class="conversation__name">Имя Фамилия</span>
+                    <span class="conversation__time">10:30</span>
+                  </div>
+                  <p class="conversation__preview">Текст сообщения...</p>
+                </div>
+              </li>
+              <li class="conversation" tabindex="0" role="button" aria-label="Переписка с Имя Фамилия">
+                <div class="conversation__avatar" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 15c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="conversation__body">
+                  <div class="conversation__header">
+                    <span class="conversation__name">Имя Фамилия</span>
+                    <span class="conversation__time">Вчера</span>
+                  </div>
+                  <p class="conversation__preview">Текст сообщения...</p>
+                </div>
+              </li>
+              <li class="conversation" tabindex="0" role="button" aria-label="Переписка с Имя Фамилия">
+                <div class="conversation__avatar" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 15c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="conversation__body">
+                  <div class="conversation__header">
+                    <span class="conversation__name">Имя Фамилия</span>
+                    <span class="conversation__time">Вчера</span>
+                  </div>
+                  <p class="conversation__preview">Текст сообщения...</p>
+                </div>
+              </li>
+              <li class="conversation" tabindex="0" role="button" aria-label="Переписка с Имя Фамилия">
+                <div class="conversation__avatar" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 15c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="conversation__body">
+                  <div class="conversation__header">
+                    <span class="conversation__name">Имя Фамилия</span>
+                    <span class="conversation__time">08.03</span>
+                  </div>
+                  <p class="conversation__preview">Текст сообщения...</p>
+                </div>
+              </li>
+              <li class="conversation" tabindex="0" role="button" aria-label="Переписка с Имя Фамилия">
+                <div class="conversation__avatar" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 15c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="conversation__body">
+                  <div class="conversation__header">
+                    <span class="conversation__name">Имя Фамилия</span>
+                    <span class="conversation__time">06.03</span>
+                  </div>
+                  <p class="conversation__preview">Текст сообщения...</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="messages-chat" aria-label="Область переписки">
+            <div class="messages-chat__header">
+              <p class="messages-chat__name">Имя Фамилия</p>
+              <p class="messages-chat__subject text-muted">Тема обращения</p>
+            </div>
+            <div class="messages-chat__body" aria-live="polite">
+              <!-- chat messages would go here -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: STUDENTS -->
+      <section class="page page--hidden" id="page-students" aria-labelledby="students-title">
+        <div class="page-header">
+          <h1 class="page-title" id="students-title">Студенты</h1>
+        </div>
+        <p class="text-muted">Список студентов появится здесь.</p>
+      </section>
+
+      <!-- PAGE: SETTINGS -->
+      <section class="page page--hidden" id="page-settings" aria-labelledby="settings-title">
+        <div class="page-header">
+          <h1 class="page-title" id="settings-title">Настройки</h1>
+        </div>
+        <p class="text-muted">Настройки профиля и платформы.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- OVERLAY for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
